@@ -1,5 +1,47 @@
 # Application Gateway path routing
 
+**N08 · Course extension.** Use one website address to serve three
+applications. The gateway chooses a backend pool by the URL path, such as
+`/green/`. The seven VMs and the gateway you create are billable.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/04-networking/application-gateway`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-n08-youralias -AllowPaid` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-n08-youralias --allow-paid` |
+
+## Try it
+
+1. In the portal, create a **Standard_v2 Application Gateway** in your lab
+   group and the VMs' region. Use the empty `snet-appgw` subnet in
+   `vnet-az104-appgw`, a public Standard static IPv4 frontend and a basic
+   **HTTP port 80** listener.
+2. From the setup outputs, use the two red private IPs for `pool-red`,
+   the two green IPs for `pool-green` and the two blue IPs for `pool-blue`.
+   Use backend **HTTP port 80** without host or path overrides. Attach an
+   HTTP health probe (host `127.0.0.1`, port 80, path `/healthz`).
+3. Add a path-based rule with `pool-red` as the default. Map `/red` and
+   `/red/*` to red, `/green` and `/green/*` to green, and `/blue` and
+   `/blue/*` to blue. Use priority **100** if free. The exact wizard values
+   are also under **Detailed instructions**.
+4. Wait for **Backend health** to show healthy servers. Open the frontend
+   public IP over HTTP and try `/red/`, `/green/` and `/blue/`.
+
+## Check and clean up
+
+Each path should show its matching color and the original **Path as received**.
+If only the bare path fails, check that both `/color` and `/color/*` are
+configured. This lab uses HTTP only, not a production TLS design. Use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: gateway settings, probes, optional header rewrite and troubleshooting</summary>
+
 KodeKloud AZ-104 follow-along lab `n08`.
 
 **Scenario:** Six private web VMs in three pools, one public client and an empty gateway subnet.
@@ -174,3 +216,5 @@ commands only delete a group carrying this lab's matching ownership tags.
 For a deletion preview, add `--what-if` / `-WhatIf`; it never deletes resources.
 Local keys remain. Never remove retention safeguards or another student's group
 just to make cleanup succeed.
+
+</details>

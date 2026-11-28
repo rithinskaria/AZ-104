@@ -185,13 +185,14 @@ class LocalContractTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256((base / name).read_bytes()).hexdigest(), expected[key])
 
     def test_compiled_security_baselines(self):
-        if not shutil.which("az"):
+        az = shutil.which("az")
+        if not az:
             self.skipTest("Azure CLI/Bicep compiler not available; no installation attempted")
         for lab_id, path in LABS.items():
             with self.subTest(lab=lab_id):
                 # This command only compiles local Bicep; it cannot deploy resources.
                 result = subprocess.run(
-                    ["az", "bicep", "build", "--file", str(path / "infra/main.bicep"),
+                    [az, "bicep", "build", "--file", str(path / "infra/main.bicep"),
                      "--stdout", "--only-show-errors"], text=True, capture_output=True, timeout=90,
                 )
                 self.assertEqual(result.returncode, 0, result.stderr)

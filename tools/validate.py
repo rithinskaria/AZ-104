@@ -122,8 +122,11 @@ Write-Output $files.Count
 
 
 def compile_lab(lab):
+    az = shutil.which('az')
+    if not az:
+        raise SystemExit('Missing Azure CLI; Bicep validation was not run.')
     with tempfile.TemporaryDirectory(prefix='az104-build-') as temporary:
-        result = run(['az', 'bicep', 'build', '--file',
+        result = run([az, 'bicep', 'build', '--file',
                       str(ROOT / lab['path'] / 'infra/main.bicep'), '--outfile',
                       str(Path(temporary) / 'template.json')])
     return lab['id'], result

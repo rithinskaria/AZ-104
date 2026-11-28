@@ -1,5 +1,53 @@
 # Route client traffic through a Linux NVA
 
+**N05.** Send a VM's outgoing web traffic through another VM. A user-defined
+route tells Azure which resource should receive the traffic next. Setup
+creates two billable VMs: VM 1 forwards traffic, VM 2 is the client.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/04-networking/user-defined-routes`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-n05-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-n05-youralias` |
+
+## Try it
+
+1. Connect to VM 2 using its printed SSH command. Run this **inside VM 2**
+   before and after the change. It shows the public address the request
+   left Azure from:
+
+   ```sh
+   curl -4 --fail --max-time 20 https://api4.ipify.org
+   ```
+
+   At first, expect VM 2's own public IP.
+2. In the portal, create a **Route table** named `rt-az104-udr` in the
+   same group and region as the VMs. Add these routes **before** linking it:
+
+   | Destination | Next hop |
+   | --- | --- |
+   | Your own current public IPv4 address with `/32` | **Internet**, to keep SSH replies direct |
+   | `0.0.0.0/0` (everything else not matched by a more specific route) | **Virtual appliance**, VM 1's private IP (`10.50.1.4` by default) |
+
+3. In the route table's **Subnets**, associate only `snet-a-client` in
+   `vnet-az104-udr`. Do not associate `snet-b-nva`. Open VM 2's NIC
+   **Effective routes** and check the new default route. Then repeat step 1.
+
+## Check and clean up
+
+VM 2's request should now show **VM 1's public IP**. The private next hop
+changed; the destination website didn't. The packet-capture exercise
+below is optional. Exit SSH and use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: packet capture, route commands and troubleshooting</summary>
+
 KodeKloud AZ-104 follow-along lab `n05`.
 
 **Scenario:** Two Ubuntu VMs; VM1 has forwarding/NAT/tcpdump, while learners create the UDR.
@@ -202,3 +250,5 @@ commands only delete a group carrying this lab's matching ownership tags.
 For a deletion preview, add `--what-if` / `-WhatIf`; it never deletes resources.
 Local keys remain. Never remove retention safeguards or another student's group
 just to make cleanup succeed.
+
+</details>

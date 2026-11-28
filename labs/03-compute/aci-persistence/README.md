@@ -1,5 +1,62 @@
 # KodeKloud AZ-104 | Containers disappear; shared files remain
 
+**P10 · Guided terminal practice.** Replace a container and check which
+files survive. Setup mounts an Azure Files share on one Linux container.
+Both the container's runtime and the storage can incur charges.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/03-compute/aci-persistence`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-p10-youralias -AllowPaid` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-p10-youralias --allow-paid` |
+
+## Try it
+
+1. Wait until the container is **Running**. From your normal terminal,
+   open its shell. Use your setup group name and `containerGroupName` from
+   the output in place of `YOUR_LAB_GROUP` and `YOUR_CONTAINER_GROUP`:
+
+   ```sh
+   az container exec -g YOUR_LAB_GROUP -n YOUR_CONTAINER_GROUP --exec-command /bin/sh
+   ```
+
+2. **Inside the container**, put a short, unique practice message in the
+   share and a second file in temporary storage. Replace the sample phrase
+   with one you can recognize; don't use personal data.
+
+   ```sh
+   set -C
+   printf '%s\n' 'my unique course note' > /mnt/az104-data/proof.txt
+   printf '%s\n' 'not on the share' > /tmp/ephemeral.txt
+   sha256sum /mnt/az104-data/proof.txt
+   ```
+
+   Note the checksum outside the container. If the file already exists,
+   stop rather than overwriting evidence. Type `exit`.
+3. In the portal, delete **only the container group**. Make sure its Azure
+   file share still exists. Do not run cleanup. Rerun the same setup
+   command with the **same** group and other inputs to recreate the
+   container on that share.
+4. Reconnect as in step 1. Run the same `sha256sum` check, and check
+   `ls /tmp/ephemeral.txt` inside the new container. Do not write either
+   file again.
+
+## Check and clean up
+
+The shared file should have the same checksum and the temporary file
+should be missing. `welcome.txt` alone is not proof: setup can recreate it.
+Exit the container and use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish)
+only after your check.
+
+<details>
+<summary>Detailed instructions: mount requirements, alternative UUID proof and troubleshooting</summary>
+
 **P10 · 20–25 minutes plus provisioning · low, paid ACI/Storage cost**
 
 > Rebuild validation is **local Bicep compilation and syntax/local tests only**.
@@ -312,3 +369,5 @@ Never delete unrelated shares or groups, and never commit runtime state/keys.
 - [ACI Azure Files: Linux/root/CIFS requirements and mount behavior](https://learn.microsoft.com/azure/container-instances/container-instances-volume-azure-files)
 - [ACI exec single-process restrictions](https://learn.microsoft.com/azure/container-instances/container-instances-exec)
 - [Azure Files share snapshots](https://learn.microsoft.com/azure/storage/files/storage-snapshots-files)
+
+</details>

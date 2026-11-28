@@ -1,5 +1,44 @@
 # Network Security Group rules and priority
 
+**N01 · First networking lab.** Make a web page go from blocked to reachable
+and back. An NSG is a set of allow and deny rules for network traffic. Setup
+starts one billable VM, disk and public IP; you add the rules yourself.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/04-networking/network-security-groups`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-n01-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-n01-youralias` |
+
+## Try it
+
+1. Open the website URL printed by setup. It should not load yet. The running
+   VM has a Standard public IP, but no rule allows inbound web traffic.
+2. In the portal, search for **Network security groups**. Create
+   `nsg-az104-demo` in the same group and region as the VM. In that NSG,
+   open **Network interfaces > Associate** and choose the VM's NIC.
+3. Under **Inbound security rules**, add `Allow-HTTP`: source **Internet**
+   (service tag), any source port, destination **Any**, **TCP** destination
+   port **80**, **Allow**, priority **200**. Open the website again.
+4. Add `Deny-HTTP` with the same traffic settings, **Deny** and priority
+   **100**. Test a new connection. If the browser reuses a page or
+   connection, use the short `curl` check under **Detailed instructions**.
+
+## Check and clean up
+
+The page should load with **Allow-HTTP** and stop loading after **Deny-HTTP**
+is added. Priority 100 is checked before 200: the lower number wins when
+both rules match. Use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: CLI alternative, effective rules and troubleshooting</summary>
+
 KodeKloud AZ-104 follow-along lab `n01`.
 
 **Scenario:** One Ubuntu nginx VM, initially without an NSG.
@@ -172,3 +211,5 @@ commands only delete a group carrying this lab's matching ownership tags.
 For a deletion preview, add `--what-if` / `-WhatIf`; it never deletes resources.
 Local keys remain. Never remove retention safeguards or another student's group
 just to make cleanup succeed.
+
+</details>

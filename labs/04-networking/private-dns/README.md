@@ -1,5 +1,42 @@
 # Private DNS resolution
 
+**N03.** Give an internal service a name that a VM in your virtual network
+can resolve. Setup creates one billable VM, disk and public IP.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/04-networking/private-dns`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-n03-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-n03-youralias` |
+
+## Try it
+
+1. In the portal, search for **Private DNS zones**. Create `lab.internal` in
+   your lab group. Open **Virtual network links** and link it to
+   `vnet-az104-private-dns`. Leave auto-registration off for this test.
+2. Add an **A** record named `app` with the VM's **private** IP as its value.
+   Use the IP printed by setup, not the public one.
+3. Paste the setup's `ssh` connection command into your own terminal. When
+   the VM prompt opens, run this one check **inside the VM**:
+
+   ```sh
+   resolvectl query app.lab.internal
+   ```
+
+## Check and clean up
+
+The name should resolve to the private IP you put in the record. Your laptop
+is not connected to the private DNS zone, so test from the VM. Type `exit`,
+then use [guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: connection help and optional auto-registration</summary>
+
 KodeKloud AZ-104 follow-along lab `n03`.
 
 **Scenario:** One Ubuntu VM and VNet; learners create and link the Private DNS zone.
@@ -100,3 +137,5 @@ commands only delete a group carrying this lab's matching ownership tags.
 For a deletion preview, add `--what-if` / `-WhatIf`; it never deletes resources.
 Local keys remain. Never remove retention safeguards or another student's group
 just to make cleanup succeed.
+
+</details>

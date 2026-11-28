@@ -1,5 +1,45 @@
 # Application Security Group membership
 
+**N02.** Change which web servers are reachable without editing their rule.
+An application security group (ASG) gives the rule a named set of servers
+instead of a list of IP addresses. This lab runs three billable VMs.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/04-networking/application-security-groups`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-n02-youralias -AllowPaid` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-n02-youralias --allow-paid` |
+
+## Try it
+
+1. Try the three website URLs from setup. All should be blocked. In the
+   portal, create `asg-az104-web` and `asg-az104-isolated` under
+   **Application security groups**, in the VMs' resource group and region.
+2. On each VM, open **Networking > Application security groups**. Put
+   servers 01 and 02 in the web group and server 03 in the isolated group.
+   The websites should still be blocked: membership alone is not a rule.
+3. On `nsg-az104-asg`, add an **Inbound security rule**. Use **Internet**
+   as the source service tag, any source port, and `asg-az104-web` as the
+   destination ASG. Allow **TCP 80** at priority **100**. Only 01 and 02
+   should now load from your browser.
+4. Move 03 to the web group without changing the NSG rule. Test its URL again.
+
+## Check and clean up
+
+Server 03 should become reachable after joining the web group. Moving it back
+blocks new public web connections again. Use the `curl` check below if the
+browser reuses an open connection. This does not isolate the server from
+other VMs inside the VNet. Use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: exact rule settings, CLI alternative and troubleshooting</summary>
+
 KodeKloud AZ-104 follow-along lab `n02`.
 
 **Scenario:** Three Ubuntu nginx VMs with a default-rule subnet NSG; learners create ASGs.
@@ -180,3 +220,5 @@ commands only delete a group carrying this lab's matching ownership tags.
 For a deletion preview, add `--what-if` / `-WhatIf`; it never deletes resources.
 Local keys remain. Never remove retention safeguards or another student's group
 just to make cleanup succeed.
+
+</details>

@@ -1,5 +1,48 @@
 # C03 — Container Apps revisions and rollback
 
+**Guided terminal practice.** Run two versions of a container app and change
+which version receives traffic, without rebuilding. Try C02 first if you
+haven't built a container image before. This lab uses its own registry and
+environment; registry, builds and replicas can incur charges.
+
+## Set up
+
+You need Container Apps CLI commands and permission to assign registry pull
+access to the lab's managed identity. Follow
+[setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/03-compute/container-app-revisions`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-c03-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-c03-youralias` |
+
+## Try it
+
+1. Setup creates the registry and environment, **not the app**. Expand
+   **Detailed instructions** and use steps 1–2 to load the names, build both
+   images and create v1. Use the same group name, and skip setup commands
+   you already ran. Open the returned hostname over HTTPS to see blue v1.
+2. On the app in the portal, go to **Revision management** and choose
+   **Multiple** revision mode. Keep 100% on v1 by name. Create a new
+   revision based on v1, change only the image tag to `v2` and use suffix
+   `v2`. Keep the existing private registry and identity. Alternatively
+   use step 3 below; do not create the same revision twice.
+3. When both revisions are healthy, add a `staging` label to v2 and open
+   its URL to see green v2. In **Traffic** set **80%** to v1 and **20%** to
+   v2, then save. To roll back, change the weights to **100%** and **0%**.
+
+## Check and clean up
+
+After rollback, the main URL should serve v1 while the staging label still
+opens v2. A few browser requests won't necessarily match an 80/20 split,
+so also check the saved weights. Use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: prepare the app, CLI revisions and troubleshooting</summary>
+
 **Scenario:** release a blue v1 page and green v2 page, keep both revisions active,
 give staging its own URL, split traffic and roll back without rebuilding.
 Course section: 250. Approximately 25 minutes plus provisioning/build time.
@@ -126,3 +169,5 @@ resources are inside this owned group.
 References: [revisions](https://learn.microsoft.com/azure/container-apps/revisions),
 [traffic splitting](https://learn.microsoft.com/azure/container-apps/traffic-splitting),
 [managed identity pull](https://learn.microsoft.com/azure/container-apps/managed-identity-image-pull).
+
+</details>

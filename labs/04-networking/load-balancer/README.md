@@ -1,5 +1,48 @@
 # Public and internal Load Balancer
 
+**N07.** Give users one address for three web servers, then see how the
+Load Balancer chooses a backend. Four VMs, disks, public IPs and the Load
+Balancer you create can all incur charges.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/04-networking/load-balancer`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-n07-youralias -AllowPaid` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-n07-youralias --allow-paid` |
+
+## Try it
+
+1. In the portal, create a **Standard**, **Public**, **Regional** Load
+   Balancer in your lab group and the VMs' region. Add frontend
+   `frontend-public` with a new Standard static IPv4 public IP. Choose
+   zone redundancy when using the lab's default zonal backends.
+2. Add a **NIC-based** backend pool `pool-web` in `vnet-az104-lb`.
+   Select `ipconfig1` on each `nic-web-01`, `nic-web-02` and `nic-web-03`.
+   Do not add the client VM. Add an **HTTP** health probe on port **80**
+   with path `/healthz`.
+3. Add a load-balancing rule for that frontend, pool and probe. Use
+   **TCP 80 → 80**, **Session persistence: None**, **Floating IP: Disabled**,
+   and **Outbound source NAT: Use outbound rules**.
+4. Wait for healthy backends, then open the frontend public IP over HTTP.
+   Add `/watch` to the URL to watch requests reach the servers.
+   Change **Session persistence** to **Client IP**, compare, then restore **None**.
+
+## Check and clean up
+
+The frontend should serve the colored web pages. Client IP persistence
+keeps new requests from that client on the same healthy server; **None**
+does not promise round-robin. The internal Load Balancer, probe-failure and
+outbound examples are under **Detailed instructions**. Use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: exact settings, health checks, session persistence and optional exercises</summary>
+
 KodeKloud AZ-104 follow-along lab `n07`.
 
 **Scenario:** Three private coloured web VMs and one public client; learners create the Load Balancer.
@@ -194,3 +237,5 @@ commands only delete a group carrying this lab's matching ownership tags.
 For a deletion preview, add `--what-if` / `-WhatIf`; it never deletes resources.
 Local keys remain. Never remove retention safeguards or another student's group
 just to make cleanup succeed.
+
+</details>

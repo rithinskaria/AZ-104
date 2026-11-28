@@ -1,5 +1,43 @@
 # Monitor a low-cost VM and Free App Service
 
+**M02 · First monitoring lab.** See the difference between a metric (a
+number measured over time) and an Activity Log entry (a change made in Azure).
+Setup creates a small billable VM and a Free F1 App Service app.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/05-monitoring-recovery/platform-metrics`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-m02-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-m02-youralias` |
+
+## Try it
+
+1. In the portal, open your lab VM. Under **Monitoring > Metrics**,
+   select **Percentage CPU** and a time range that includes the deployment.
+   This is a platform metric; you do not need to install an agent.
+2. Visit the App Service URL printed by setup a few times. On the app's
+   **Metrics** page, select **Requests** and **Sum**. Allow a few minutes
+   for new points to appear.
+3. Go back to your resource group and open **Activity log**. Find a
+   successful create or update from your deployment. Look at its time
+   and operation name. A website request by itself is not a management
+   operation in this log.
+
+## Check and clean up
+
+You should see a graph of requests and a separate event for the deployment.
+Keep this VM for platform metrics only; its default size is too small for
+guest log collection. For that, use [P09](../logs-alerts/README.md) later.
+Use [guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: optional CPU spike, guest-agent limits and troubleshooting</summary>
+
 KodeKloud AZ-104 follow-along lab `m02`.
 
 **Scenario:** Lowest-cost B1ls Ubuntu Minimal VM plus a Windows Free F1 App Service.
@@ -103,3 +141,5 @@ commands only delete a group carrying this lab's matching ownership tags.
 For a deletion preview, add `--what-if` / `-WhatIf`; it never deletes resources.
 Local keys remain. Never remove retention safeguards or another student's group
 just to make cleanup succeed.
+
+</details>

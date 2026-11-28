@@ -1,5 +1,48 @@
 # Compare Service and Private Endpoints
 
+**N06 · Guided terminal practice.** Download the same private blob over
+two different network paths. You'll configure each path in the portal and
+use a short check from the VM to see which path it takes.
+
+## Set up
+
+The VM, storage and private endpoint can incur charges. Setup needs
+role-assignment permission for the VM and your signed-in user. Follow
+[setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/04-networking/service-private-endpoints`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-n06-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-n06-youralias` |
+
+## Try it
+
+1. Connect to the VM using setup's SSH command. In **Detailed instructions**,
+   use step 1 with your storage account name to test DNS and download the
+   image. The test should initially return `403`. Keep the VM session open;
+   never copy or print the bearer token.
+2. In the portal, open `vnet-az104-endpoints > Subnets > snet-demo`. Enable
+   the **Microsoft.Storage** service endpoint. In the storage account's
+   **Networking**, keep public access limited to selected networks and add
+   that subnet. Repeat the test from the VM: `200`, still a public DNS address.
+3. In the same account, create a **Private endpoint** for **blob** in that
+   VNet and subnet. Integrate with `privatelink.blob.core.windows.net`.
+   Wait for **Approved**, then disable the account's public network access.
+   Use the DNS flush and repeat check in detailed step 3.
+
+## Check and clean up
+
+The same storage hostname should resolve to a private IP from the VM, and
+the download should still return `200`. The service endpoint used the
+public service address; the private endpoint uses a private address in your
+VNet. Exit SSH and use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: VM checks, private DNS and troubleshooting</summary>
+
 KodeKloud AZ-104 follow-along lab `n06`.
 
 **Scenario:** One managed-identity VM, private Blob container and one CC0 image; endpoints remain learner tasks.
@@ -164,3 +207,5 @@ commands only delete a group carrying this lab's matching ownership tags.
 For a deletion preview, add `--what-if` / `-WhatIf`; it never deletes resources.
 Local keys remain. Never remove retention safeguards or another student's group
 just to make cleanup succeed.
+
+</details>

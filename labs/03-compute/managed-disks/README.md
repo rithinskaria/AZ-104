@@ -1,5 +1,45 @@
 # P04 — The data disk is full
 
+**Guided terminal practice.** Give a VM's data disk more room and recover an
+earlier file from a snapshot. Try this after the VM lesson. Setup creates
+a billable Linux VM and a blank **8 GiB data disk**.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/03-compute/managed-disks`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-p04-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-p04-youralias` |
+
+## Try it
+
+1. In the portal, open your lab VM's **Disks** page. Identify the **OS disk**
+   (where Linux runs) and the separate blank **data disk** at **LUN 0**
+   (the disk's attachment number). Note the data disk's name and size.
+2. Expand **Detailed instructions** and use **Runtime variable setup** and
+   **Task 1** for your terminal. The supplied helper checks the blank disk's
+   identity before it formats anything and writes version 1 of `course.txt`.
+   If the inspection fails, stop. Never pick or format a device by guessing.
+3. Use **Task 2** to take the snapshot **before** resizing to 16 GiB and
+   writing version 2. In the portal, refresh the data disk's **Overview** to
+   see its new size. Use **Task 3** to attach the snapshot's copy as a
+   **different, read-only** recovery disk inside the VM.
+
+## Check and clean up
+
+The original disk should have version 2 at the new size. The recovery disk
+should have version 1 with the same checksum recorded before the change.
+Do not resize or attach disks a second time in the portal if you ran the
+commands. Disks and the snapshot remain billable after the VM stops. Use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: safe guest disk checks, resize and snapshot recovery</summary>
+
 ## Scenario and objective
 
 A course-content disk needs more space, but an earlier version of its file must
@@ -256,3 +296,5 @@ Keep/delete the local lab key consciously; never commit it or runtime state.
 are local checks. Azure what-if is only a preview, not a guest/filesystem test.
 No live deployment, format, resize, snapshot or recovery was run during authoring;
 runtime behavior remains unverified.
+
+</details>

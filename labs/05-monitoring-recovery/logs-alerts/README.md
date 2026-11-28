@@ -1,5 +1,62 @@
 # P09 — From a guest event to an actionable alert
 
+See a practice message travel from a Linux VM to Azure Monitor Logs.
+Then watch a **separate CPU metric alert** fire and resolve. Setup creates
+a VM, log collection and a disabled alert with no notification recipients.
+The VM, logs and enabled alert can incur charges.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/05-monitoring-recovery/logs-alerts`.
+Replace `youralias` and use the line for your terminal. Keep the default VM
+size; smaller VMs can run out of memory with the monitoring agent.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-p09-youralias -AllowPaid` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-p09-youralias --allow-paid` |
+
+## Try it
+
+1. In the portal, open this lab's **Log Analytics workspace > Logs**.
+   Use KQL mode to run [heartbeat.kql](samples/heartbeat.kql). A
+   **Heartbeat** row means the VM's agent is sending data. Give a new
+   agent and workspace 10–15 minutes before troubleshooting.
+2. Connect with the printed SSH command. At the **VM's** prompt, send
+   one test message and keep the session open:
+
+   ```sh
+   logger -p local0.warning -t AZ104P09 'az104-p09-checkpoint: course-save failed in the demo'
+   ```
+
+   In the workspace's Logs, run [course-event.kql](samples/course-event.kql).
+   Look for your VM and that message. KQL is the query language used to
+   read and filter log records.
+3. For the alert lesson, open **Monitor > Alerts > Alert rules**. Filter to
+   the lab group, select the prepared CPU rule and enable it. Leave its
+   action group without recipients. At the **VM's** prompt, start the
+   bounded test load:
+
+   ```sh
+   sudo systemd-run --unit=az104-p09-cpu --collect --property=RuntimeMaxSec=480 /usr/bin/python3 -c 'while True: pass'
+   ```
+
+   This uses one CPU and stops after eight minutes. Watch **Monitor >
+   Alerts** for **Fired**, then **Resolved** after load ends and CPU falls.
+   Allow about 10–20 minutes for the evaluations.
+
+## Check and clean up
+
+Your log row proves log collection. The CPU alert's state proves metric
+alerting, not log alerting. No email should arrive with an empty action
+group. Exit SSH. If you tried optional maintenance suppression below,
+remove its lab-only rule. Then use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: test a filtered event, CLI checks and optional alert suppression</summary>
+
 ## Scenario and objective
 
 A course VM reports a guest error. Prove that it reached Logs, distinguish guest
@@ -311,3 +368,5 @@ leave unrelated/scope-wide rules outside the group; this guide creates none.
 cannot test AMA installation, ingestion latency, CPU firing, notifications or
 suppression. None of those live operations ran during authoring; runtime remains
 unverified. Preview never starts a workload or sends a notification.
+
+</details>

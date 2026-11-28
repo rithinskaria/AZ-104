@@ -1,5 +1,45 @@
 # P05 — A website grows from one instance to two
 
+**Guided terminal practice for autoscale.** Start by scaling a website
+manually, then let Azure add capacity automatically. The scale set's VMs,
+disks, public IP and Load Balancer are billable.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/03-compute/vmss-autoscale`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-p05-youralias -AllowPaid` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-p05-youralias --allow-paid` |
+
+## Try it
+
+1. Open the website URL printed by setup. It shows the name of the VM that
+   answered. In the portal, open your **Virtual machine scale set >
+   Instances** and confirm there is one instance.
+2. On the scale set's **Scaling** page, use manual scale to set the
+   count to **2**. Wait for two healthy instances, then use the site or the
+   verifier in the detailed instructions to look for two different names.
+   The names won't necessarily alternate with every refresh.
+3. Set the manual count back to **1**. To try automatic scaling, open
+   **Detailed instructions**. Use **Runtime variable setup**, then **Task
+   2** to enable the prepared CPU rule and start the time-limited load.
+   Keep the range at **1–2** and leave public SSH closed.
+
+## Check and clean up
+
+Two healthy instances prove manual scale-out. For autoscale, also look for
+the **automatic scale-out** event in the setting's **Run history**; two
+instances alone don't prove that Azure changed the count. Allow time for
+metrics and cooldown before looking for scale-in. Use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: test the backends, generate bounded load and prove autoscale</summary>
+
 ## Scenario and objective
 
 A public course home page has one server. Establish a manual two-instance
@@ -261,3 +301,5 @@ not override Bicep findings or audit the parent-owned shared VM module.
 **Validation limit:** templates compile and scripts are locally syntax/fixture
 tested; Azure what-if is only a preview. No live VMSS, cloud-init, HTTP delivery,
 CPU workload or autoscale event was tested during authoring. Runtime is unverified.
+
+</details>

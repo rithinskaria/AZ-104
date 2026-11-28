@@ -1,24 +1,27 @@
-# AZ-104: learn, deploy, investigate, recover
+# AZ-104 hands-on labs
 
-Hands-on KodeKloud course labs for Azure administrators. Each lab has a small
-story, deployable Bicep, **native Bash and PowerShell** entry points, observable
-checkpoints and guarded cleanup.
+Practice what you learn in the KodeKloud AZ-104 course. A setup script creates
+the starting resources; you make the changes and check the result, mostly in
+the Azure portal. Open a lab's detailed instructions for command alternatives
+or troubleshooting.
 
-> **Start with [Getting started](docs/getting-started.md).**
-> Use a dedicated learner subscription/resource group, understand the cost, and
-> do one lab at a time. Nothing in this repository is a production landing zone.
+## New to Azure? Start here
 
-## Choose your path
+1. [Get ready for your first lab](docs/getting-started.md). Download **v3**,
+   set up your terminal once, and select your learner subscription.
+2. Try [C01 - Deploy with Bicep](labs/03-compute/arm-bicep/README.md). Preview
+   first at no deployment cost. If you deploy, you only create a storage
+   account and its resource group, not a VM.
+3. Use the [lesson-to-lab map](docs/learning-path.md#lesson-to-lab-map) to
+   find the next exercise. Finish and clean up one lab before starting another.
 
-- [Learning path and lesson-to-lab mapping](docs/learning-path.md)
-- [Costs, permissions and safe cleanup](docs/costs-and-cleanup.md)
-- [Troubleshooting](docs/troubleshooting.md)
-- [Validation evidence and its limits](docs/validation.md)
-- [Contributing a lab](docs/authoring-labs.md)
+For a first networking lab, try [N01 - NSG rules](labs/04-networking/network-security-groups/README.md).
+For a first monitoring lab, try [M02 - Platform metrics](labs/05-monitoring-recovery/platform-metrics/README.md).
+Both use billable resources. Labs marked **Guided terminal practice** use
+commands for part of the exercise and are easier after the matching lesson.
 
-**Validation is honest:** this rebuild permits local checks and Azure what-if
-only. A successful build/preview is not a successful live deployment or completed
-learner workflow. See the validation matrix before choosing a lab.
+Need help? See [costs and cleanup](docs/costs-and-cleanup.md) or
+[troubleshooting](docs/troubleshooting.md).
 
 ## Lab catalog
 
@@ -70,31 +73,12 @@ learner workflow. See the validation matrix before choosing a lab.
 | [M02 — Platform metrics](labs/05-monitoring-recovery/platform-metrics/README.md) | Observe a low-cost VM and Free F1 App Service |
 | [P09 — Logs and alerts](labs/05-monitoring-recovery/logs-alerts/README.md) | Trace a guest event to KQL and an actionable alert |
 
-## The same workflow on each platform
+## Validation and contributions
 
-From a lab directory, after choosing your own group name:
-
-**Linux/macOS**
-
-```bash
-./deploy.sh --resource-group rg-az104-youralias --what-if
-./deploy.sh --resource-group rg-az104-youralias
-./verify.sh --resource-group rg-az104-youralias
-./cleanup.sh --resource-group rg-az104-youralias --yes
-```
-
-**Windows / PowerShell 7**
-
-```powershell
-./deploy.ps1 -ResourceGroup rg-az104-youralias -WhatIf
-./deploy.ps1 -ResourceGroup rg-az104-youralias
-./verify.ps1 -ResourceGroup rg-az104-youralias
-./cleanup.ps1 -ResourceGroup rg-az104-youralias -Yes
-```
-
-Replace `youralias`, read the selected lab's starting state and complete its
-manual learner tasks before cleanup. Higher-cost labs require the additional
-`--allow-paid` / `-AllowPaid` acknowledgment.
+See the [validation matrix](docs/validation.md) and
+[CI runs on v3](https://github.com/rithinskaria/AZ-104/actions/workflows/validate.yml?query=branch%3Av3).
+Builds and Azure previews do not prove live learner outcomes. See the
+[authoring guide](docs/authoring-labs.md) before contributing.
 
 ## What happened to v1 and v2?
 

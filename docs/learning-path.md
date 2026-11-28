@@ -6,6 +6,10 @@ your course section.
 
 ## A practical progression
 
+New to Azure? Follow [Your first Azure lab](getting-started.md), then start
+with C01. The other labs can wait until their matching lesson; beginners do not
+need to deploy the entire catalog in order.
+
 1. **Foundation:** C01; understand parameters, preview, output and cleanup.
 2. **Access:** N01/N02, then P02/P03; explain why an operation is denied before fixing it.
 3. **Storage:** P01/P07, then P04/P10; distinguish versions, snapshots, persistence and backup.

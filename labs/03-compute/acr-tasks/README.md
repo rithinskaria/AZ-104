@@ -1,5 +1,51 @@
 # C02 — Build a React image with ACR Tasks
 
+**Guided terminal practice.** Build a container image in Azure and find it
+in a private registry. You don't need Docker Desktop or Node on your computer.
+The registry and builds can incur charges.
+
+## Set up
+
+You need registry build/data permissions. Follow
+[setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/03-compute/acr-tasks`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-c02-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-c02-youralias` |
+
+## Try it
+
+1. In the same terminal, run one build. Replace `YOUR_REGISTRY` with the
+   `registryName` printed by setup. The command uploads [the app](app/) and
+   builds it in Azure.
+
+   ```sh
+   az acr build --registry YOUR_REGISTRY --image az104/build-studio:v1 --file Dockerfile --platform linux/amd64 ./app
+   ```
+
+2. In the portal, open that container registry. Select **Repositories >
+   az104/build-studio** and find the **v1** tag. A tag is a label for an image;
+   the digest identifies its contents. An image in the registry is not a
+   running website.
+3. To compare versions, use the same registry name to build `v2`, then
+   compare the two digests in the portal:
+
+   ```sh
+   az acr build --registry YOUR_REGISTRY --image az104/build-studio:v2 --file Dockerfile --platform linux/amd64 --build-arg LAB_EDITION=build-two ./app
+   ```
+
+## Check and clean up
+
+Look for a successful build and the tag you requested. If you also built
+v2, it should have a different digest. Use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: build both versions, optional local preview and troubleshooting</summary>
+
 **Scenario:** build and store two versions of an interactive KodeKloud AZ-104
 Build Studio image. An image in a registry is **not a deployed website**.
 Course section: 250. Approximately 20 minutes plus cloud build time.
@@ -91,3 +137,5 @@ Use `./cleanup.sh --resource-group "$rg" --yes` or
 
 References: [ACR Quick Tasks](https://learn.microsoft.com/azure/container-registry/container-registry-quickstart-task-cli),
 [ACR Tasks](https://learn.microsoft.com/azure/container-registry/container-registry-tasks-overview).
+
+</details>

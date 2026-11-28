@@ -1,134 +1,167 @@
-# Getting started
+# Your first Azure lab
 
-## 0. Get the whole repository
+You do not need to memorize Azure commands. Use the terminal to prepare and
+remove the lab. Use the **Azure portal** to explore the resources and do most
+of the exercises. Use only the commands for your operating system.
 
-After this revision is published, use Git or GitHub's **Download ZIP**:
+## 1. Download v3 and open Azure
 
-```sh
-git clone https://github.com/rithinskaria/AZ-104.git
-cd AZ-104
-```
+1. [Download the v3 ZIP](https://github.com/rithinskaria/AZ-104/archive/refs/heads/v3.zip)
+   and extract it. Keep the whole `AZ-104-v3` folder; a lab folder on its own
+   cannot run. You do not need Git. If you already use Git, run
+   `git clone --branch v3 https://github.com/rithinskaria/AZ-104.git`.
+2. Sign in at [portal.azure.com](https://portal.azure.com/). Search for
+   **Subscriptions** and note the subscription you are allowed to use for
+   training. A subscription is where Azure tracks your usage and charges.
+   Do not use a production subscription or an instructor's resource group.
+3. Open the [first lab, C01](../labs/03-compute/arm-bicep/README.md), in the
+   browser. Keep the portal open in a separate tab. Choose one lab at a time.
 
-For the unpublished local review, use the supplied checkout instead; public
-`main` has not been replaced. Keep the whole tree, including shared scripts.
-The [catalog](../README.md#lab-catalog) links to each lab. For example, from
-repository root, `cd labs/03-compute/arm-bicep` opens C01 in either shell.
+## 2. Set up your terminal once
 
-## 1. Install only the tools your platform needs
+Install [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)
+(version 2.76 or later), then open the terminal for your operating system:
 
-| Platform | Required for deployment |
-| --- | --- |
-| Windows | PowerShell 7.3+, Azure CLI 2.76+, OpenSSH client |
-| Linux/macOS | Bash 3.2+, Azure CLI 2.76+, `jq`, `curl`, OpenSSH |
+<details>
+<summary>Windows</summary>
 
-Use the [Azure CLI installation guide](https://learn.microsoft.com/cli/azure/install-azure-cli)
-and [PowerShell installation guide](https://learn.microsoft.com/powershell/scripting/install/installing-powershell).
-For macOS, `brew install azure-cli jq` is one option. For Ubuntu/Debian, install
-`jq` and OpenSSH with the distribution package manager after installing Azure CLI.
-Bicep is managed by Azure CLI: `az bicep version`; if it is missing, use
-`az bicep install`.
+- Install [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell)
+  (7.3 or later). Open **PowerShell 7**, not **Windows PowerShell** or Command
+  Prompt. You do not need Bash or `jq`.
+- For VM labs, enable the [OpenSSH Client](https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse)
+  if `ssh` or `ssh-keygen` is missing.
+- Keep the extracted folder in a simple path that does not contain `&`, `^`
+  or `%`. If Windows blocks the downloaded scripts, only unblock the ZIP
+  from the course repository (**Properties > Unblock**, if present), then
+  extract it again. Do not turn off your organization's execution policy.
 
-Bash scripts do **not** require PowerShell. PowerShell scripts do not require Bash
-or jq. Node 22/npm and Python 3 are development/local-preview tools, not general
-Azure deployment prerequisites. Individual labs call out any additional tool
-such as `zip` or a browser.
+</details>
 
-Keep the repository in a simple path. On Windows avoid `&`, `^` and `%` because
-Azure CLI's command wrapper can interpret them. Do not copy only a lab directory:
-its shared scripts and modules live at repository root.
+<details>
+<summary>macOS or Linux</summary>
 
-## 2. Sign in and check the subscription
+- Install `jq` and use Bash 3.2 or later. On macOS, if you already have
+  Homebrew, `brew install azure-cli jq` installs both tools. On Linux, get
+  `jq` and `curl` from your distribution's package manager.
+- For VM labs, ensure `ssh` and `ssh-keygen` are present (OpenSSH client).
+- You do not need PowerShell. The App Service slots lab also needs `zip`
+  on this platform.
 
-The same Azure CLI commands work in either shell:
+</details>
+
+Sign in and confirm the subscription. Run these lines in **either** terminal:
 
 ```sh
 az login
-az account list --output table
-az account set --subscription "<YOUR_SUBSCRIPTION_NAME_OR_ID>"
-az account show --query "{name:name,id:id,tenant:tenantId}" --output table
+az account show --output table
 ```
 
-On headless Linux, use `az login --use-device-code` if a browser cannot open.
+If the login asks you to choose a subscription, select the learner subscription
+from step 1. If the subscription shown is wrong, stop and correct it before
+running any lab command.
 
-Check this before every billable deployment. Entry points also accept
-`--subscription ID` / `-Subscription ID` without changing the saved CLI default.
-They never discover and reuse a recorded course resource group.
+<details>
+<summary>Change subscriptions or install Bicep if needed</summary>
 
-Most labs need Contributor within their dedicated resource group. Identity/data
-labs also need role-assignment permissions, for example Role Based Access Control
-Administrator. Policy labs need the relevant policy permissions. Read the
-selected guide before requesting elevated access.
+List your subscriptions with `az account list --output table`, then run
+`az account set --subscription "YOUR_SUBSCRIPTION_NAME_OR_ID"` with the actual
+name or ID. Confirm again with `az account show --output table`. On headless
+Linux, use `az login --use-device-code` if a browser cannot open.
 
-Creating a new group and previewing that new subscription-level scope also need
-the corresponding subscription-level permissions. Fixture-seeding labs use the
-current **interactive Azure user**, not a service principal, for their initial
-data-plane role.
+Bicep is the tool Azure CLI uses to read the lab infrastructure. Check with
+`az bicep version`. If it is missing, run `az bicep install`. You do not need
+Node.js or Python on your computer for normal lab setup.
 
-Azure providers must be registered for the services you use. If a preview reports
-`MissingSubscriptionRegistration`, an authorized subscription administrator can
-register that specific provider with `az provider register --namespace PROVIDER --wait`.
-Registration is a subscription change; validation does not do it automatically.
+</details>
 
-## 3. Choose an isolated group
+## 3. Run a lab
 
-Use one dedicated group per lab, such as `rg-az104-n01-youralias`. Replace
-`youralias`. Do not use a production group, an instructor's recorded group, or a
-group shared with another learner.
+If you landed here from a lab guide, first [download v3](#1-download-v3-and-open-azure)
+and [set up your terminal](#2-set-up-your-terminal-once).
 
-Deployments tag their groups:
+1. In your terminal, enter `cd "FULL_PATH_TO_AZ-104-v3"` with the actual path
+   to your extracted folder. Then enter the `cd labs/...` line shown by your
+   lab. For C01, that is `cd labs/03-compute/arm-bicep`.
+2. In the guide's **Set up** command, replace `youralias` with a short name
+   for yourself, for example `rg-az104-c01-sam`. Keep that group name handy.
+   A resource group is the container for this lab's resources. Use a new one
+   for each exercise and do not put unrelated resources into it.
+3. **Preview first.** Confirm the learner subscription with
+   `az account show --output table`. Add `-WhatIf` (Windows) or `--what-if`
+   (macOS/Linux) to your setup command and run it. The preview creates nothing. If it
+   reports a permission, quota or region error, stop and see
+   [troubleshooting](troubleshooting.md). A preview does not test the live lab.
+4. If you have permission and accept the [lab costs](costs-and-cleanup.md),
+   run that same command **without** the preview flag. Where a guide includes
+   `-AllowPaid` / `--allow-paid`, it is explicit acknowledgment of the higher-cost
+   lab, not a spending limit. Even labs without that flag can cost money.
+5. In the portal, search for **Resource groups** and open the group you named.
+   Match it to the names and URLs printed by the script. Follow **Try it** in
+   the guide, then compare what you see to the **Check and clean up** result.
+   Do not rerun setup just because a lab asks you to demonstrate a denial.
 
-```text
-az104-managed = learning-labs
-az104-lab = the selected catalog ID
-```
+Most labs require Contributor in the learner group plus permission to create
+and preview a new group in the subscription. The guides flag labs that also
+need role-assignment or policy permissions. Use your own approved Azure sign-in;
+do not grant yourself broader permissions to bypass an error.
 
-Existing groups without both matching tags are refused. Cleanup checks them
-again. Tags are an accidental-deletion guard, not an authorization boundary.
-Anyone with enough Azure permission can change tags, so the final group name
-still matters.
+## 4. Clean up when you finish
 
-## 4. Preview, deploy, learn, verify, clean up
+Follow the lab's cleanup notes first, especially for locks, Backup and Site
+Recovery. Then run **one** of these lines from the same lab folder. Replace
+`YOUR_LAB_GROUP` with the exact name you used when setting up the lab.
 
-Start with [C01](../labs/03-compute/arm-bicep/README.md), or choose a lab from the
-[catalog](../README.md). Read its expected starting state.
+| Your terminal | Cleanup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./cleanup.ps1 -ResourceGroup YOUR_LAB_GROUP -Yes` |
+| macOS/Linux | `./cleanup.sh --resource-group YOUR_LAB_GROUP --yes` |
 
-Add `--what-if` / `-WhatIf` to **preview**. The subscription-scoped preview can
-describe a group that does not exist yet; it does not create that group, upload
-fixtures, configure policies or build container images. A successful preview is
-not proof that an image will boot, an agent will support the running kernel, a
-role will propagate, or a learner outcome will succeed.
+Cleanup deletes the lab group and its resources, not just the VM. Wait for
+the confirmation, then refresh **Resource groups** in the portal and make sure
+your lab group is gone. If cleanup is blocked, do not delete a different group
+or disable a shared protection setting. See [safe cleanup](costs-and-cleanup.md#safe-cleanup).
 
-Remove the preview flag only when you accept the cost and scope. Higher-cost labs
-also require `--allow-paid` / `-AllowPaid`. There is no automatic paid-tier fallback.
+<details>
+<summary>Reference: connection help, verification and extra settings</summary>
 
-The usual default region is `eastus`. Region-limited offerings can set their own
-documented default: P06 uses `eastus2` for free Bastion Developer. Explicit
-`--location REGION` / `-Location REGION` overrides that default, not the offering's
-supported-region restrictions.
+## Verification and lab safety
 
-After deployment, the terminal shows the actual assigned names, URLs and SSH
-commands. Follow the numbered learner tasks. `verify` checks prerequisites and any
-lab-specific read-only checks, but the guide identifies which manual outcomes
-still need to be observed.
+The deployment and cleanup scripts require matching ownership tags on any
+existing group (`az104-managed=learning-labs` and `az104-lab` for this lab).
+These tags prevent accidental reuse; they are not an authorization boundary.
+Preview cleanup with `-WhatIf` / `--what-if` to check without deleting.
 
-`.lab-state.json` remembers only the current deployment's public outputs and
-scope. It is ignored by Git. Never add keys, SAS tokens, passwords or bearer tokens
-to it or to ARM outputs. Re-run `verify` with the same group to retrieve outputs
-if you close the terminal.
+To see assigned names again after closing your terminal, run the lab's
+`verify.ps1 -ResourceGroup ...` or `verify.sh --resource-group ...` as shown
+in its detailed instructions. It checks setup and selected outcomes, not
+every manual learner step. `.lab-state.json` remembers deployment scope and
+outputs; it is ignored by Git. Never add keys, SAS tokens, passwords or
+bearer tokens to it or to ARM outputs.
 
-Use guarded cleanup only after completing the guide's retention/lock steps.
-Deletion requires `--yes` / `-Yes`; adding `--what-if` / `-WhatIf` never deletes,
-even when confirmation is also supplied.
+For preview or deployment, the usual default region is `eastus`; P06 defaults
+to `eastus2` for Bastion Developer. Use `--location REGION` / `-Location REGION`
+only if the guide supports the region. There is no automatic paid-SKU fallback.
+Use `--subscription ID` / `-Subscription ID` to pin the scope without changing
+the saved CLI default.
 
-## 5. SSH
+If a preview reports `MissingSubscriptionRegistration`, ask your subscription
+administrator to register only the required Azure provider. That is a
+subscription change, not part of preview. Use an interactive sign-in, not a
+service principal, in labs that grant the operator initial data access.
 
-VM labs create/reuse an RSA key pair at `~/.ssh/az104-<LAB_ID>`; private keys never
-leave your computer. An incomplete pair is rejected rather than overwritten.
-The key has no passphrase for this disposable exercise: protect it.
+## SSH (connect to a Linux VM)
 
-Most public VM labs restrict SSH to your detected IPv4 `/32`. Override detection
-with `--allowed-ssh-ip IP` / `-AllowedSshIp IP` if a VPN/proxy uses a different
-egress address. Wildcards, CIDR ranges, IPv6 and ambiguous IPv4 forms are rejected.
+Some guides ask you to run a command on a Linux VM. First copy the `ssh`
+connection command printed by setup into your own terminal. Check that the host
+address matches the VM in your lab group before accepting the host key. Paste
+guest commands only after the VM's prompt appears. Type `exit` to return to
+your own terminal.
+
+VM labs create or reuse a key at `~/.ssh/az104-<LAB_ID>`. Keep the private key
+secret. For Bastion private-key login, select it only in the trusted Azure portal.
+Most public VM labs allow SSH only from your current public IPv4 address. If
+your connection changes, use `--allowed-ssh-ip IP` / `-AllowedSshIp IP` as
+documented. Do not open SSH to the Internet to work around a timeout.
 
 Bastion's private VM has no public SSH endpoint. NSG/ASG labs intentionally begin
 with blocked inbound access, so use their exact starting-state instructions.
@@ -155,6 +188,8 @@ entry point. Existing key pairs at the documented per-lab path are reused.
 Do not commit a parameter file containing credentials. Prefer identity-based
 authentication. A VM-size change costs more and may require downtime; it does not
 solve an unsupported Linux kernel.
+
+</details>
 
 ## Before reporting a problem
 

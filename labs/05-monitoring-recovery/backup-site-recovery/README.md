@@ -1,5 +1,50 @@
 # Protect, restore and replicate a learner portal
 
+**M01 · Guided terminal practice for file recovery.** Back up a website
+before changing it and recover its earlier content. Use the same VM later
+to practice replication for disaster recovery. The VM, backups and any
+replicated or restored resources can incur charges.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/05-monitoring-recovery/backup-site-recovery`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-m01-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-m01-youralias` |
+
+## Try it
+
+1. Open the website URL from setup and note **Version 1**. In the portal,
+   open the VM's **Backup** page. Enable backup with a **Recovery Services
+   vault in the VM's region** and a supported **Enhanced** policy. Select
+   **Backup now** and wait for a successful job and a recovery point.
+2. In **Detailed instructions > Demo 1**, use the short command on the
+   source VM to change the message to **Version 2**. Refresh the site.
+   Use **File Recovery** with the earlier recovery point and recover only
+   `demo-message.txt`. The detailed guide also covers restoring to a new VM.
+3. For the Site Recovery lesson, check the exact kernel and Mobility Service
+   compatibility in **Demo 2** before enabling replication. In the portal,
+   enable replication to the chosen recovery region and wait for healthy
+   initial replication. If you try recovery, use **Test failover** into an
+   isolated VNet and keep the source running; do not choose **Failover**.
+
+## Check and clean up
+
+The recovered message should be **Version 1** without rerunning setup.
+Healthy replication is separate evidence; a test failover is needed to show
+the app starts in the recovery region. Finish **File Recovery** unmounting,
+clean up any test failover, stop backup and handle retained recovery points,
+and disable replication for **your lab only**. See the cleanup notes below
+for target-region resources or vaults before using
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: restore a file or VM, test failover and clean up protection</summary>
+
 KodeKloud AZ-104 follow-along lab `m01`.
 
 **Scenario:** One Ubuntu nginx learner portal with an ASR-compatible trial-booted kernel; learners configure protection.
@@ -206,3 +251,5 @@ commands only delete a group carrying this lab's matching ownership tags.
 For a deletion preview, add `--what-if` / `-WhatIf`; it never deletes resources.
 Local keys remain. Never remove retention safeguards or another student's group
 just to make cleanup succeed.
+
+</details>

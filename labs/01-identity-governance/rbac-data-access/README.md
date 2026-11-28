@@ -1,5 +1,46 @@
 # KodeKloud AZ-104 | Reader is not Blob Data Reader
 
+**P02 · Guided terminal practice.** A VM can see a storage account, but can
+it read what's inside? Use the same VM identity before and after the change,
+so you know exactly which permission made the difference.
+
+## Set up
+
+You need role-assignment permission in the lab group. The VM, disk, public IP
+and storage are billable. Read [setup and preview](../../../docs/getting-started.md#3-run-a-lab),
+then enter `cd labs/01-identity-governance/rbac-data-access` from the repository
+folder. Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-p02-youralias -AllowPaid` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-p02-youralias --allow-paid` |
+
+## Try it
+
+1. Open the VM's **Identity** page in the Azure portal. The VM has a
+   system-assigned identity. In the lab group's **Access control (IAM)**,
+   find its **Reader** assignment.
+2. In **Detailed instructions**, follow steps 1 and 2 for your terminal.
+   The provided probe tests access as the VM, not as your Azure sign-in.
+   Expect `200` (allowed) for reading account settings, but `403` (denied)
+   for reading or writing a blob. Do not sign in as yourself on the VM.
+3. From the storage account's **Containers**, open the lab container and
+   use **Access control (IAM) > Add role assignment**. Choose
+   **Storage Blob Data Reader** and select the lab VM as a **Managed identity**.
+   Confirm the scope is that container, not the account or subscription.
+   Use step 3 below **instead** if you prefer the scoped command.
+4. After the role has propagated, run the *after* probe from step 4 below.
+
+## Check and clean up
+
+Reading the blob should now succeed, but writing should still return `403`.
+Do not grant write or broader access to get a pass. Use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: run both access probes and troubleshoot</summary>
+
 **P02 · 25 minutes plus provisioning/RBAC propagation · low, paid VM cost**
 
 > Rebuild validation is **local Bicep compilation and syntax/local tests only**.
@@ -253,3 +294,5 @@ after confirming it is not used elsewhere. Never commit state or private keys.
 - [Authorize Blob access with Entra ID](https://learn.microsoft.com/azure/storage/blobs/authorize-access-azure-active-directory)
 - [Managed identity token from a VM](https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/how-to-use-vm-token)
 - [Storage Blob Data Reader](https://learn.microsoft.com/azure/role-based-access-control/built-in-roles/storage#storage-blob-data-reader)
+
+</details>

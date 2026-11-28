@@ -1,5 +1,49 @@
 # KodeKloud AZ-104 | A governed project sandbox
 
+**P03.** See how Azure Policy spots a missing tag and then fixes it. Setup
+creates one empty storage account and three assignments inside your lab group.
+Storage and requests can incur charges.
+
+## Set up
+
+This lab needs policy assignment/remediation and role-assignment permissions
+in your lab group. The optional lock exercise also needs lock permissions.
+Read [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/01-identity-governance/policy-guardrails`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-p03-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-p03-youralias` |
+
+## Try it
+
+1. In the portal, search for **Policy > Compliance** and filter to your
+   lab group. Find the `p03-audit-tags` assignment. Once evaluated, the storage
+   account should be **Non-compliant**: it has no `project` tag. Leave this
+   assignment's enforcement disabled.
+2. In your resource group's **Tags**, add `project` with value `az104-sandbox`.
+   Keep the other tags. In **Policy > Assignments**, edit `p03-inherit-tag` to
+   enable **Policy enforcement** at the same lab-group scope. Keep its existing
+   identity and permissions. If the portal prompts to broaden access, use the
+   scoped update in the detailed instructions instead.
+3. In **Policy > Remediation**, create a remediation task for that inheritance
+   assignment in your lab group. Choose to re-evaluate compliance if prompted.
+   Wait for the task, then check **Tags** on the storage account. Do not add the
+   account tag yourself.
+
+## Check and clean up
+
+The storage account should now show `project: az104-sandbox` because remediation
+copied the group's tag. The detailed instructions also show how to test a
+location denial without creating resources and how to verify a temporary lock.
+Remove only that lab lock if you created it, then use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: scoped commands, deny and lock exercises, troubleshooting</summary>
+
 **P03 · 25–35 minutes plus asynchronous policy evaluation · very-low cost**
 
 > Rebuild validation is **local Bicep compilation and syntax/local tests only**.
@@ -314,3 +358,5 @@ resources for the compiler's ARM languageVersion 2.0 resource dictionary. Neithe
 result is counted as a complete security scan of this main template. The local
 regression suite separately asserts its compiled security properties; keep the
 strong type and use a compatible scanner rather than silently skipping the file.
+
+</details>

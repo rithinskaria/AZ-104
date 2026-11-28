@@ -1,5 +1,44 @@
 # P08 — Safe App Service release and rollback
 
+Try a new version on a staging slot before users see it. Setup publishes v1
+to production and v2 to staging. This uses a **billable Standard S1 plan**;
+the Free plan does not support slots.
+
+## Set up
+
+On macOS/Linux, make sure `zip` is available. Follow
+[setup and preview](../../../docs/getting-started.md#3-run-a-lab), then
+enter `cd labs/03-compute/app-service-slots` from the repository folder.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-p08-youralias -AllowPaid` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-p08-youralias --allow-paid` |
+
+## Try it
+
+1. Open the two URLs printed by setup. Production should show **v1** and
+   `production`; staging should show **v2** and `staging`. Wait for both
+   pages to load before swapping.
+2. In the portal, open the app in your lab group. Select **Deployment
+   slots > Swap**. Set **Source** to `staging` and **Target** to `production`.
+   Review the settings, then start the swap. Wait for it to complete.
+3. Refresh the same URLs. Production should now show **v2** but still say
+   `production`. The `LAB_SLOT` setting stays with its slot even when code
+   moves.
+4. Swap the same slots again. Production should return to **v1**, at the
+   same URL.
+
+## Check and clean up
+
+You should see **v1 → v2 → v1** on one production URL. A swap is not a
+database restore. The plan can keep billing even if you stop the app, so
+use [guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: CLI alternative, settings, verification and troubleshooting</summary>
+
 ## Scenario and objective
 
 Publish a new course page into **staging**, warm it, swap it into production and
@@ -243,3 +282,5 @@ supersede the Bicep findings.
 Azure what-if do not execute ASP.NET or perform a code deployment/swap. No live
 App Service plan, upload, warmup, swap or rollback was run during authoring.
 Runtime behavior remains unverified.
+
+</details>

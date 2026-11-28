@@ -1,5 +1,44 @@
 # P06 — Administration without a workload public IP
 
+Connect to a Linux VM from your browser without giving the VM a public IP.
+Setup creates a private VM and **Bastion Developer**. The Developer tier is
+free in supported regions; the VM and disk are not.
+
+## Set up
+
+Use the default region **East US 2** for this lab. Do not select **East US**
+or upgrade to a paid Bastion tier if it is unavailable. Follow
+[setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/04-networking/bastion-private-vm`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-p06-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-p06-youralias` |
+
+## Try it
+
+1. Open the VM in your lab group in the portal. In **Networking**, confirm
+   that its NIC has a private address and no public IP. Check that the
+   Bastion resource's tier is **Developer**.
+2. In the VM, open **Connect > Bastion**. Use the existing Bastion; do not
+   click a prompt to deploy or upgrade it. Choose **SSH**, port **22**,
+   username `kodekloud`, and **SSH private key from local file**.
+   Select `~/.ssh/az104-p06` from your home folder, **not** the `.pub` file.
+   Use this key only in the trusted Azure portal and never share its contents.
+3. Select **Connect**. In the browser's Linux terminal type `whoami`.
+   It should return `kodekloud`.
+
+## Check and clean up
+
+You have a Linux session even though the VM has no public SSH endpoint.
+Disconnect and use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: region restrictions, network checks and connection troubleshooting</summary>
+
 ## Scenario and objective
 
 Administer a course VM through the Azure portal while its NIC has **no public IP**.
@@ -227,3 +266,5 @@ not deletion of disks. Runtime state and keys must not be committed.
 **Validation limit:** Bicep/shell/local-fixture checks and any Azure what-if are
 not a live deployment or session test. No live VM/Bastion was created or portal
 connection tested during authoring. Runtime connectivity remains unverified.
+
+</details>

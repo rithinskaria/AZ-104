@@ -15,6 +15,15 @@ Optional `after-deploy.sh` / `after-deploy.ps1` prepare fixtures; optional
 `verify-scenario.sh` / `verify-scenario.ps1` make read-only scenario checks.
 Optional `app/`, `samples/` and `queries/` contain small public teaching assets.
 
+## Learner guide
+
+Start each lab with what learners will prove, what setup creates, and what can
+cost money. Show one setup command per operating system, then short portal
+steps, a visible result and safe cleanup. Label every required terminal step
+with where it runs (local terminal, VM, or container). Put CLI alternatives,
+troubleshooting and optional exercises under **Detailed instructions**.
+Do not hide required permissions, costs or destructive-step safeguards there.
+
 ## Metadata
 
 `lab.json` is a JSON object with `id`, `title`, `domain`, `proposalId` (or null),

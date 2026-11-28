@@ -1,5 +1,47 @@
 # KodeKloud AZ-104 | Recover overwritten and deleted Blob content
 
+**P01.** Recover an older copy of one file, then recover the entire container.
+These are two different protection features: versioning and container soft delete.
+
+## Set up
+
+You need role-assignment permission for setup to give your signed-in user
+access to the lab container. Storage and requests can cost money. Read
+[setup and preview](../../../docs/getting-started.md#3-run-a-lab), then enter
+`cd labs/02-storage/blob-recovery` from the repository folder. Replace
+`youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-p01-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-p01-youralias` |
+
+## Try it
+
+1. Open your lab storage account in the portal. In **Data protection**, check
+   that **Blob versioning** and **container soft delete** are on. Under
+   **Containers**, open `documents` using **Microsoft Entra user account** for
+   authentication. Read `document.txt`; it should be version 1.
+2. On your computer, copy [v2.txt](samples/v2.txt) and name the copy
+   `document.txt`. Upload it to that container, choosing to overwrite the
+   existing blob. Open the blob's **Versions** tab. Download the earlier
+   version and upload that recovered file as `document.txt`, overwriting
+   again. Open the current blob to confirm version 1 is back.
+3. Delete only the `documents` container in your lab account. Turn on
+   **Show deleted containers** on the container list, then select
+   **Undelete** in its menu. Do not recreate the container or rerun setup
+   while it is deleted. If the portal cannot list or restore it with your
+   scoped access, use the scoped commands below; do not switch to account keys.
+
+## Check and clean up
+
+The restored container should contain `document.txt` with the original
+content and its version history. Use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: scoped commands, file checks and troubleshooting</summary>
+
 **P01 · 20–25 minutes plus provisioning/RBAC propagation · very-low, not zero, cost**
 
 > Rebuild validation is **local Bicep compilation and syntax/local tests only**.
@@ -261,3 +303,5 @@ Azure CLI for hooks, local fixture/probe tests, and **local Bicep compilation**
 for security-property assertions. Python is an optional **authoring test**
 dependency, not a Bash deployment/hook dependency. These tests never deploy or
 contact resource APIs and must not be presented as live recovery validation.
+
+</details>

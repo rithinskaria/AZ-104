@@ -1,5 +1,45 @@
 # Connect two virtual networks with peering
 
+**N04.** Connect two virtual networks (VNets) and see what changes for their
+private IPs. Setup creates two separate VNets with one billable VM in each;
+it does not connect them.
+
+## Set up
+
+Follow [setup and preview](../../../docs/getting-started.md#3-run-a-lab).
+From the repository folder, enter `cd labs/04-networking/vnet-peering`.
+Replace `youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-n04-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-n04-youralias` |
+
+## Try it
+
+1. Use the printed SSH command for VM 1. Run this **inside VM 1**, using
+   VM 2's printed **private** IP (shown here with the default address):
+
+   ```sh
+   ping -c 4 -W 2 10.40.1.4
+   ```
+
+   Expect no replies before peering. Keep this terminal open.
+2. In the portal, open `vnet-az104-peer-1` and select **Peerings > Add**.
+   Choose `vnet-az104-peer-2` in your lab group, give both directions
+   names, and allow virtual network access on both sides. No gateway
+   or forwarded traffic is needed. Wait until both sides say **Connected**.
+3. Run the same ping in VM 1, to the same private address.
+
+## Check and clean up
+
+You should get replies now. Peering connects the private networks; it did
+not add a public IP or configure DNS. Exit the VM terminal and use
+[guarded cleanup](../../../docs/getting-started.md#4-clean-up-when-you-finish).
+
+<details>
+<summary>Detailed instructions: reverse-direction check, CLI alternative and troubleshooting</summary>
+
 KodeKloud AZ-104 follow-along lab `n04`.
 
 **Scenario:** Two Ubuntu VMs in separate nonoverlapping VNets; no peering initially.
@@ -134,3 +174,5 @@ commands only delete a group carrying this lab's matching ownership tags.
 For a deletion preview, add `--what-if` / `-WhatIf`; it never deletes resources.
 Local keys remain. Never remove retention safeguards or another student's group
 just to make cleanup succeed.
+
+</details>

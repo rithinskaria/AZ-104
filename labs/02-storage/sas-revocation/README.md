@@ -1,5 +1,43 @@
 # KodeKloud AZ-104 | Temporary access that can be revoked
 
+**P07 · Guided terminal practice.** Give someone temporary, read-only access
+to one file, then revoke access before it expires. A shared access signature
+(SAS) is a secret, not a public sharing link.
+
+## Set up
+
+Storage and requests can cost money. You need role-assignment permission for
+setup and permission to list keys for this dedicated lab account. Read
+[setup and preview](../../../docs/getting-started.md#3-run-a-lab), then enter
+`cd labs/02-storage/sas-revocation` from the repository folder. Replace
+`youralias` and use the line for your terminal.
+
+| Your terminal | Setup command |
+| --- | --- |
+| Windows (PowerShell 7) | `./deploy.ps1 -ResourceGroup rg-az104-p07-youralias` |
+| macOS/Linux | `./deploy.sh --resource-group rg-az104-p07-youralias` |
+
+## Try it
+
+1. In the Azure portal, find your lab storage account and its `handoff`
+   container. Confirm the container is private.
+2. Use **Detailed instructions** steps 1–3 for your terminal to create
+   a read-only stored policy and sign a service SAS for `handoff.txt`.
+   The commands keep the key and SAS out of the visible output. Do not
+   paste either into the browser, GitHub, screenshots or chat.
+3. Use steps 4–5 to test the link, delete the policy, then test the **same**
+   link again. Give policy changes time to take effect; don't generate a new
+   link or reuse the deleted policy name.
+
+## Check and clean up
+
+Before revocation, read returns `200` and write returns `403`. After revocation,
+read also returns `403`. Follow **Safe cleanup** below to clear temporary
+credentials and delete the lab group.
+
+<details>
+<summary>Detailed instructions: create, test and revoke the SAS without printing it</summary>
+
 **P07 · 20 minutes plus propagation · very-low, not zero, Storage cost**
 
 > Rebuild validation is **local Bicep compilation and syntax/local tests only**.
@@ -331,3 +369,5 @@ Never commit runtime credentials, terminal captures, state or generated URLs.
 - [Stored policies: five-policy limit, supported SAS types, 30-second propagation and revocation](https://learn.microsoft.com/rest/api/storageservices/define-stored-access-policy)
 - [Create a service SAS](https://learn.microsoft.com/rest/api/storageservices/create-service-sas)
 - [Effect of disabling Shared Key on SAS](https://learn.microsoft.com/azure/storage/common/shared-key-authorization-prevent)
+
+</details>
