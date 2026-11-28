@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "labs": [
+    {"id":"p02","path":"labs/01-identity-governance/rbac-data-access","title":"Reader is not Blob Data Reader","proposalId":"P02"},
+    {"id":"p03","path":"labs/01-identity-governance/policy-guardrails","title":"A governed project sandbox","proposalId":"P03"},
+    {"id":"p01","path":"labs/02-storage/blob-recovery","title":"Recover overwritten and deleted Blob content","proposalId":"P01"},
+    {"id":"p07","path":"labs/02-storage/sas-revocation","title":"Temporary access that can be revoked","proposalId":"P07"},
+    {"id":"c01","path":"labs/03-compute/arm-bicep","title":"Deploy resources with ARM and Bicep","proposalId":null},
+    {"id":"p04","path":"labs/03-compute/managed-disks","title":"The data disk is full","proposalId":"P04"},
+    {"id":"p05","path":"labs/03-compute/vmss-autoscale","title":"A website grows from one instance to two","proposalId":"P05"},
+    {"id":"p08","path":"labs/03-compute/app-service-slots","title":"Safe App Service release and rollback","proposalId":"P08"},
+    {"id":"c02","path":"labs/03-compute/acr-tasks","title":"Build a React image with ACR Tasks","proposalId":null},
+    {"id":"c03","path":"labs/03-compute/container-app-revisions","title":"Container Apps revisions and rollback","proposalId":null},
+    {"id":"p10","path":"labs/03-compute/aci-persistence","title":"Containers disappear; shared files remain","proposalId":"P10"},
+    {"id":"n01","path":"labs/04-networking/network-security-groups","title":"Network Security Group rules and priority","proposalId":null},
+    {"id":"n02","path":"labs/04-networking/application-security-groups","title":"Application Security Group membership","proposalId":null},
+    {"id":"n03","path":"labs/04-networking/private-dns","title":"Private DNS resolution","proposalId":null},
+    {"id":"n04","path":"labs/04-networking/vnet-peering","title":"Connect two virtual networks with peering","proposalId":null},
+    {"id":"n05","path":"labs/04-networking/user-defined-routes","title":"Route client traffic through a Linux NVA","proposalId":null},
+    {"id":"n06","path":"labs/04-networking/service-private-endpoints","title":"Compare Service and Private Endpoints","proposalId":null},
+    {"id":"n07","path":"labs/04-networking/load-balancer","title":"Public and internal Load Balancer","proposalId":null},
+    {"id":"n08","path":"labs/04-networking/application-gateway","title":"Application Gateway path routing","proposalId":null},
+    {"id":"p06","path":"labs/04-networking/bastion-private-vm","title":"Administration without a workload public IP","proposalId":"P06"},
+    {"id":"m01","path":"labs/05-monitoring-recovery/backup-site-recovery","title":"Protect, restore and replicate a learner portal","proposalId":null},
+    {"id":"m02","path":"labs/05-monitoring-recovery/platform-metrics","title":"Monitor a low-cost VM and Free App Service","proposalId":null},
+    {"id":"p09","path":"labs/05-monitoring-recovery/logs-alerts","title":"From a guest event to an actionable alert","proposalId":"P09"}
+  ]
+}

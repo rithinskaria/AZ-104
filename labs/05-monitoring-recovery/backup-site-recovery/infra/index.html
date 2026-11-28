@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AZ-104 Recovery Lab | KodeKloud</title>
+  <style>
+    :root { color-scheme: dark; --bg: #081322; --panel: #102238; --line: #263d55; --muted: #abc0d4; --text: #f2f7fc; --cyan: #6de0e6; --gold: #ffd18a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 90% 0, #14344b 0, transparent 48%), var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 32px 0; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--cyan); border-radius: 12px; color: var(--cyan); font-weight: 850; font-size: 19px; }
+    .brand-name { font-size: 22px; font-weight: 750; letter-spacing: -.5px; }
+    .course { color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid #326065; border-radius: 999px; background: #102e35; font-size: 13px; color: #b6f5df; }
+    .dot { width: 7px; height: 7px; background: #79ebbd; border-radius: 50%; }
+    .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 42px; align-items: center; padding: 56px 0 42px; }
+    .eyebrow { color: var(--cyan); font-size: 12px; letter-spacing: .18em; font-weight: 700; text-transform: uppercase; margin: 0 0 16px; }
+    h1 { font-size: clamp(38px, 5vw, 62px); line-height: 1.08; letter-spacing: -.055em; margin: 0 0 22px; font-weight: 800; }
+    h1 span { color: var(--cyan); }
+    .intro { font-size: 17px; color: var(--muted); margin: 0; max-width: 530px; }
+    .workload { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(140deg, #17314a, var(--panel)); overflow: hidden; box-shadow: 0 18px 60px #0003; min-width: 0; }
+    .workload-head { padding: 14px 22px; border-bottom: 1px solid var(--line); color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; }
+    .workload-body { padding: 24px; }
+    .label { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 10px; }
+    #message { font-size: clamp(22px, 3vw, 29px); font-weight: 650; line-height: 1.4; margin: 0 0 22px; overflow-wrap: anywhere; white-space: pre-wrap; }
+    #message[data-state="error"], .error { color: #ffb1b1; }
+    code { font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+    .file { display: block; color: var(--cyan); border: 1px solid #31516b; border-radius: 8px; padding: 10px 12px; background: #081a2b; }
+    .hint { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    h2 { font-size: 20px; letter-spacing: -.03em; margin: 0; }
+    button { font: inherit; color: var(--cyan); background: transparent; border: 1px solid #34546c; padding: 6px 12px; border-radius: 7px; font-size: 13px; cursor: pointer; }
+    button:hover { background: #1b354a; }
+    button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+    .fact { border: 1px solid var(--line); border-radius: 10px; background: #0e1e30; padding: 16px 18px; min-width: 0; }
+    dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    dd { margin: 6px 0 0; font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+    #instance-error { margin: 10px 0 0; font-size: 13px; }
+    .lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 34px 0; }
+    article { border: 1px solid var(--line); border-radius: 12px; padding: 24px; background: #0f2033; }
+    article h2 { margin: 10px 0 8px; }
+    article p { color: var(--muted); font-size: 14px; margin: 0; }
+    .step { color: var(--gold); font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .14em; }
+    .note { border-left: 2px solid var(--gold); padding-left: 12px; margin-top: 20px; color: var(--muted); font-size: 12px; }
+    footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 36px 0; }
+      .facts { grid-template-columns: 1fr; }
+      .lessons { grid-template-columns: 1fr; }
+      main { width: calc(100% - 32px); padding-top: 24px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      button { transition: background .15s ease; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">KK</div>
+        <div>
+          <div class="brand-name">KodeKloud</div>
+          <div class="course">AZ-104 &middot; Azure Administrator</div>
+        </div>
+      </div>
+      <div class="badge"><span class="dot" aria-hidden="true"></span>Recovery demo workload</div>
+    </header>
+
+    <section class="hero" aria-labelledby="welcome">
+      <div>
+        <p class="eyebrow">Protect &middot; Restore &middot; Recover</p>
+        <h1 id="welcome">Keep learning.<br><span>Keep recovering.</span></h1>
+        <p class="intro">Welcome to your learner portal. This web server is your hands-on workload for exploring Azure Backup and Azure Site Recovery.</p>
+      </div>
+      <div class="workload">
+        <div class="workload-head"><span>LEARNER PORTAL</span><span>nginx / Ubuntu</span></div>
+        <div class="workload-body">
+          <p class="label">Your recovery checkpoint</p>
+          <p id="message" aria-live="polite">Loading saved content...</p>
+          <code class="file">/var/www/html/demo-message.txt</code>
+          <p class="hint">Edit this file, back it up, and bring it back. The page reads directly from the VM's managed OS disk.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="instance-heading">
+      <div class="section-heading">
+        <h2 id="instance-heading">Where is this portal running?</h2>
+        <button id="refresh" type="button">Refresh details</button>
+      </div>
+      <dl class="facts">
+        <div class="fact"><dt>Virtual machine</dt><dd id="vm-name">Loading...</dd></div>
+        <div class="fact"><dt>Azure region</dt><dd id="region">Loading...</dd></div>
+        <div class="fact"><dt>Private IPv4</dt><dd id="private-ip">Loading...</dd></div>
+      </dl>
+      <p id="instance-error" class="error" role="status" hidden></p>
+    </section>
+
+    <section class="lessons" aria-label="Your recovery learning path">
+      <article>
+        <span class="step">01 / Azure Backup</span>
+        <h2>A point in time. A way back.</h2>
+        <p>Create a recovery point, change the checkpoint message, then restore the file or the VM. See the saved content return.</p>
+        <div class="note">Configure protection in Azure. This page does not report backup status.</div>
+      </article>
+      <article>
+        <span class="step">02 / Azure Site Recovery</span>
+        <h2>Same workload. Another region.</h2>
+        <p>Enable replication and run an isolated test failover. Open the recovered portal and compare the region and saved message.</p>
+        <div class="note">Configure replication in Azure. This page does not report replication health.</div>
+      </article>
+    </section>
+
+    <footer>
+      <span>KodeKloud &middot; AZ-104 Recovery Lab</span>
+      <span>Learning environment &middot; HTTP demonstration only</span>
+    </footer>
+    <noscript><p class="error">Enable JavaScript to display the checkpoint message and VM details.</p></noscript>
+  </main>
+  <script>
+    const message = document.getElementById('message');
+    const refreshButton = document.getElementById('refresh');
+    const instanceError = document.getElementById('instance-error');
+
+    async function refreshDetails() {
+      refreshButton.disabled = true;
+      try {
+        const response = await fetch('demo-message.txt', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const content = (await response.text()).trim();
+        if (!content) throw new Error('The saved message file is empty.');
+        message.textContent = content;
+        message.dataset.state = 'ok';
+      } catch (error) {
+        message.textContent = 'Recovery content unavailable: ' + error.message;
+        message.dataset.state = 'error';
+      }
+
+      try {
+        const response = await fetch('instance.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const instance = await response.json();
+        if (![instance.vmName, instance.region, instance.privateIp].every(value => typeof value === 'string' && value.length > 0)) {
+          throw new Error('Instance details are incomplete.');
+        }
+        document.getElementById('vm-name').textContent = instance.vmName;
+        document.getElementById('region').textContent = instance.region;
+        document.getElementById('private-ip').textContent = instance.privateIp;
+        instanceError.hidden = true;
+      } catch (error) {
+        for (const id of ['vm-name', 'region', 'private-ip']) document.getElementById(id).textContent = 'Unavailable';
+        instanceError.textContent = 'Instance details unavailable: ' + error.message + ' Check az104-recovery-metadata.service on the VM.';
+        instanceError.hidden = false;
+      } finally {
+        refreshButton.disabled = false;
+      }
+    }
+
+    refreshButton.addEventListener('click', refreshDetails);
+    refreshDetails();
+  </script>
+</body>
+</html>

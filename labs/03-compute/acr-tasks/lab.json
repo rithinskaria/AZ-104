@@ -1,0 +1,1 @@
+{"id":"c02","title":"Build a React image with ACR Tasks","domain":"03-compute","proposalId":null,"curriculum":["250"],"cost":"low","requiresSsh":false,"requiresRoleAssignment":false,"paid":false,"description":"Build and push two private images with ACR Quick Tasks; no running web application is deployed.","mode":"acr-build"}

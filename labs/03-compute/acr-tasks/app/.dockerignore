@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!default.conf
+!index.html
+!package.json
+!package-lock.json
+!vite.config.js
+!src/
+!src/**

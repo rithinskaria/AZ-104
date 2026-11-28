@@ -1,0 +1,26 @@
+{
+  "note": "Public built-ins, verified against Azure/azure-policy. Definitions are never created or edited by this lab.",
+  "policies": [
+    {
+      "name": "Require a tag on resources",
+      "id": "871b6d14-10aa-478d-b590-94f262ecfa99",
+      "effect": "deny",
+      "baselineEnforcementMode": "DoNotEnforce",
+      "source": "https://github.com/Azure/azure-policy/blob/master/built-in-policies/policyDefinitions/Tags/RequireTag_Deny.json"
+    },
+    {
+      "name": "Inherit a tag from the resource group if missing",
+      "id": "ea3f2387-9b95-492a-a190-fcdc54f7b070",
+      "effect": "modify",
+      "baselineEnforcementMode": "DoNotEnforce",
+      "source": "https://github.com/Azure/azure-policy/blob/master/built-in-policies/policyDefinitions/Tags/InheritTag_Add_Modify.json"
+    },
+    {
+      "name": "Allowed locations",
+      "id": "e56962a6-4747-49cd-b67b-bf8b01975c4c",
+      "effect": "deny (built-in default)",
+      "baselineEnforcementMode": "DoNotEnforce",
+      "source": "https://github.com/Azure/azure-policy/blob/master/built-in-policies/policyDefinitions/General/AllowedLocations_Deny.json"
+    }
+  ]
+}

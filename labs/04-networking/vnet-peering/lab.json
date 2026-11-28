@@ -1,0 +1,15 @@
+{
+  "id": "n04",
+  "title": "Connect two virtual networks with peering",
+  "domain": "04-networking",
+  "proposalId": null,
+  "curriculum": [
+    "120"
+  ],
+  "cost": "low",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": false,
+  "description": "Two Ubuntu VMs in separate nonoverlapping VNets; no peering initially.",
+  "mode": "bicep"
+}

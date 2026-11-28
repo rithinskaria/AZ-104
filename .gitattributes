@@ -1,0 +1,11 @@
+* text=auto
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.psm1 text eol=lf
+*.bicep text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.jpg binary
+*.png binary
+archive/legacy/** -text

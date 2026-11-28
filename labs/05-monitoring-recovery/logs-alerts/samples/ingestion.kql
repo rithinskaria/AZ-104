@@ -1,0 +1,6 @@
+// Approximate billed volume in this workspace, not a budget or a spending limit.
+Usage
+| where TimeGenerated > ago(1d)
+| where IsBillable == true
+| summarize BilledMB=sum(Quantity) by DataType
+| order by BilledMB desc

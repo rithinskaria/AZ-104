@@ -1,0 +1,5 @@
+// Scope the Logs UI to this lab workspace. For other scopes add _ResourceId =~ your VM ID.
+Heartbeat
+| where TimeGenerated > ago(30m)
+| where Category == "Azure Monitor Agent"
+| summarize LastHeartbeat=max(TimeGenerated), Records=count() by Computer, _ResourceId

@@ -1,0 +1,1 @@
+{"id":"c01","title":"Deploy resources with ARM and Bicep","domain":"03-compute","proposalId":null,"curriculum":["070","080"],"cost":"very-low","requiresSsh":false,"requiresRoleAssignment":false,"paid":false,"description":"Inspect, parameterize and preview an authenticated Storage account deployment.","mode":"bicep"}

@@ -1,0 +1,15 @@
+{
+  "id": "n07",
+  "title": "Public and internal Load Balancer",
+  "domain": "04-networking",
+  "proposalId": null,
+  "curriculum": [
+    "140"
+  ],
+  "cost": "moderate",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": true,
+  "description": "Three private coloured web VMs and one public client; learners create the Load Balancer.",
+  "mode": "bicep"
+}

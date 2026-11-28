@@ -1,0 +1,12 @@
+{
+  "id": "p02",
+  "title": "Reader is not Blob Data Reader",
+  "domain": "01-identity-governance",
+  "proposalId": "P02",
+  "curriculum": ["060 - Role-based access control", "190 - Azure Blob Storage"],
+  "cost": "low",
+  "requiresSsh": true,
+  "requiresRoleAssignment": true,
+  "paid": true,
+  "description": "Use a VM system identity to prove ARM Reader is not data access, then manually grant container-scoped read-only Blob access."
+}

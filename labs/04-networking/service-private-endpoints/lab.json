@@ -1,0 +1,16 @@
+{
+  "id": "n06",
+  "title": "Compare Service and Private Endpoints",
+  "domain": "04-networking",
+  "proposalId": null,
+  "curriculum": [
+    "130",
+    "190"
+  ],
+  "cost": "low",
+  "requiresSsh": true,
+  "requiresRoleAssignment": true,
+  "paid": false,
+  "description": "One managed-identity VM, private Blob container and one CC0 image; endpoints remain learner tasks.",
+  "mode": "bicep"
+}

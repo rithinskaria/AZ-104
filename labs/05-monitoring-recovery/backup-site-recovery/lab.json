@@ -1,0 +1,16 @@
+{
+  "id": "m01",
+  "title": "Protect, restore and replicate a learner portal",
+  "domain": "05-monitoring-recovery",
+  "proposalId": null,
+  "curriculum": [
+    "260",
+    "270"
+  ],
+  "cost": "low",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": false,
+  "description": "One Ubuntu nginx learner portal with an ASR-compatible trial-booted kernel; learners configure protection.",
+  "mode": "bicep"
+}

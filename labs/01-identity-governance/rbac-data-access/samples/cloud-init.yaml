@@ -1,0 +1,8 @@
+#cloud-config
+package_update: true
+apt:
+  conf: |
+    Acquire::Retries "3";
+packages:
+  - curl
+  - python3

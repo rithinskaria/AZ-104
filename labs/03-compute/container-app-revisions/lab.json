@@ -1,0 +1,1 @@
+{"id":"c03","title":"Container Apps revisions and rollback","domain":"03-compute","proposalId":null,"curriculum":["250"],"cost":"low","requiresSsh":false,"requiresRoleAssignment":true,"paid":false,"description":"A private registry, pull identity and Consumption environment; learners build and create the app and then split traffic.","mode":"aca-revisions"}

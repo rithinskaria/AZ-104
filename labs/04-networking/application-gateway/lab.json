@@ -1,0 +1,15 @@
+{
+  "id": "n08",
+  "title": "Application Gateway path routing",
+  "domain": "04-networking",
+  "proposalId": null,
+  "curriculum": [
+    "150"
+  ],
+  "cost": "moderate",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": true,
+  "description": "Six private web VMs in three pools, one public client and an empty gateway subnet.",
+  "mode": "bicep"
+}

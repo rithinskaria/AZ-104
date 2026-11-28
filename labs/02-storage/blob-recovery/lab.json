@@ -1,0 +1,12 @@
+{
+  "id": "p01",
+  "title": "Recover overwritten and deleted Blob content",
+  "domain": "02-storage",
+  "proposalId": "P01",
+  "curriculum": ["180 - Azure Storage", "190 - Azure Blob Storage"],
+  "cost": "very-low",
+  "requiresSsh": false,
+  "requiresRoleAssignment": true,
+  "paid": false,
+  "description": "Restore an overwritten blob version, separately undelete its container, and compare the recovered bytes."
+}

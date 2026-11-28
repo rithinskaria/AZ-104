@@ -1,0 +1,51 @@
+#cloud-config
+# The app is embedded by Bicep; private web VMs need no package downloads.
+write_files:
+  - path: /opt/az104-lb/app.py
+    encoding: b64
+    permissions: '0644'
+    content: __APP_B64__
+  - path: /etc/az104-lb.env
+    encoding: b64
+    permissions: '0644'
+    content: __ENV_B64__
+  - path: /usr/local/bin/az104-lb-floating-ip
+    permissions: '0755'
+    content: |
+      #!/bin/sh
+      set -eu
+      if [ "$#" -ne 2 ]; then
+        echo 'Usage: az104-lb-floating-ip add|remove FRONTEND_IP' >&2
+        exit 1
+      fi
+      case "$1" in
+        add)    ip addr add "$2/32" dev lo ;;
+        remove) ip addr del "$2/32" dev lo ;;
+        *)      echo 'Use add or remove.' >&2; exit 1 ;;
+      esac
+      ip -4 addr show lo
+  - path: /etc/systemd/system/az104-lb-web.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=KodeKloud AZ-104 Azure Load Balancer backend
+      After=network.target
+
+      [Service]
+      EnvironmentFile=/etc/az104-lb.env
+      ExecStart=/usr/bin/python3 /opt/az104-lb/app.py
+      DynamicUser=yes
+      AmbientCapabilities=CAP_NET_BIND_SERVICE
+      CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+      NoNewPrivileges=yes
+      ProtectSystem=strict
+      ProtectHome=yes
+      PrivateTmp=yes
+      Restart=always
+      RestartSec=2
+
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now az104-lb-web.service

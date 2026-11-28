@@ -1,0 +1,15 @@
+{
+  "id": "n01",
+  "title": "Network Security Group rules and priority",
+  "domain": "04-networking",
+  "proposalId": null,
+  "curriculum": [
+    "100"
+  ],
+  "cost": "low",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": false,
+  "description": "One Ubuntu nginx VM, initially without an NSG.",
+  "mode": "bicep"
+}

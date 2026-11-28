@@ -1,0 +1,36 @@
+#cloud-config
+# The app is embedded by Bicep; private web VMs need no package downloads.
+write_files:
+  - path: /opt/az104-appgw/app.py
+    encoding: b64
+    permissions: '0644'
+    content: __APP_B64__
+  - path: /etc/az104-appgw.env
+    encoding: b64
+    permissions: '0644'
+    content: __ENV_B64__
+  - path: /etc/systemd/system/az104-appgw-web.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=KodeKloud AZ-104 Application Gateway backend
+      After=network.target
+
+      [Service]
+      EnvironmentFile=/etc/az104-appgw.env
+      ExecStart=/usr/bin/python3 /opt/az104-appgw/app.py
+      DynamicUser=yes
+      AmbientCapabilities=CAP_NET_BIND_SERVICE
+      CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+      NoNewPrivileges=yes
+      ProtectSystem=strict
+      ProtectHome=yes
+      PrivateTmp=yes
+      Restart=always
+      RestartSec=2
+
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now az104-appgw-web.service

@@ -1,0 +1,6 @@
+Syslog
+| where TimeGenerated > ago(30m)
+| where Facility == "local0" and ProcessName == "AZ104P09"
+| where SyslogMessage contains "az104-p09-checkpoint"
+| project TimeGenerated, Computer, Facility, SeverityLevel, ProcessName, SyslogMessage, _ResourceId
+| order by TimeGenerated desc

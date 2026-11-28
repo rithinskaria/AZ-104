@@ -1,0 +1,12 @@
+{
+  "id": "p07",
+  "title": "Temporary access that can be revoked",
+  "domain": "02-storage",
+  "proposalId": "P07",
+  "curriculum": ["190 - Azure Blob Storage and shared access signatures"],
+  "cost": "very-low",
+  "requiresSsh": false,
+  "requiresRoleAssignment": true,
+  "paid": false,
+  "description": "Issue a read-only service SAS bound to a short-lived stored access policy, prove write is denied, and revoke the same URL."
+}

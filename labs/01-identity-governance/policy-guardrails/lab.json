@@ -1,0 +1,12 @@
+{
+  "id": "p03",
+  "title": "A governed project sandbox",
+  "domain": "01-identity-governance",
+  "proposalId": "P03",
+  "curriculum": ["040 - Azure resource management", "050 - Azure Policy and resource locks", "060 - Role-based access control"],
+  "cost": "very-low",
+  "requiresSsh": false,
+  "requiresRoleAssignment": true,
+  "paid": false,
+  "description": "Audit missing project tags without enforcement, enable inheritance and remediation, reject a location, and safely test a removable delete lock."
+}

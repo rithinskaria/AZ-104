@@ -1,0 +1,18 @@
+{
+  "id": "p06",
+  "title": "Administration without a workload public IP",
+  "domain": "04-networking",
+  "proposalId": "P06",
+  "curriculum": [
+    "Implement and manage virtual networking",
+    "Configure secure access to virtual machines using Azure Bastion",
+    "Deploy and manage Azure compute resources"
+  ],
+  "cost": "low",
+  "defaultLocation": "eastus2",
+  "validationLocation": "eastus2",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": false,
+  "description": "Connect through the free shared Bastion Developer portal path to a private Linux VM. Unsupported regions are blocked; there is never a paid Bastion fallback."
+}

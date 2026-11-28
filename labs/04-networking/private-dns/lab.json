@@ -1,0 +1,15 @@
+{
+  "id": "n03",
+  "title": "Private DNS resolution",
+  "domain": "04-networking",
+  "proposalId": null,
+  "curriculum": [
+    "110"
+  ],
+  "cost": "low",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": false,
+  "description": "One Ubuntu VM and VNet; learners create and link the Private DNS zone.",
+  "mode": "bicep"
+}

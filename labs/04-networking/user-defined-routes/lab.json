@@ -1,0 +1,15 @@
+{
+  "id": "n05",
+  "title": "Route client traffic through a Linux NVA",
+  "domain": "04-networking",
+  "proposalId": null,
+  "curriculum": [
+    "130"
+  ],
+  "cost": "low",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": false,
+  "description": "Two Ubuntu VMs; VM1 has forwarding/NAT/tcpdump, while learners create the UDR.",
+  "mode": "bicep"
+}

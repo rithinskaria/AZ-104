@@ -1,0 +1,32 @@
+#cloud-config
+# Ubuntu's image already contains Python 3 and systemd. No apt or pip downloads.
+package_update: false
+package_upgrade: false
+write_files:
+  - path: /opt/az104/server.py
+    owner: root:root
+    permissions: '0644'
+    encoding: b64
+    content: __SERVER_BASE64__
+  - path: /etc/systemd/system/az104-web.service
+    owner: root:root
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=AZ-104 per-instance teaching endpoint
+      After=network.target
+      [Service]
+      User=www-data
+      ExecStart=/usr/bin/python3 /opt/az104/server.py
+      AmbientCapabilities=CAP_NET_BIND_SERVICE
+      CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+      NoNewPrivileges=true
+      PrivateTmp=true
+      ProtectSystem=strict
+      ProtectHome=true
+      Restart=on-failure
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, az104-web.service]

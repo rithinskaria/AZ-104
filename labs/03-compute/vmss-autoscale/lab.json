@@ -1,0 +1,17 @@
+{
+  "id": "p05",
+  "title": "A website grows from one instance to two",
+  "domain": "03-compute",
+  "proposalId": "P05",
+  "curriculum": [
+    "Deploy and manage Azure compute resources",
+    "Configure Azure Virtual Machine Scale Sets",
+    "Implement and manage virtual networking",
+    "Configure load balancing"
+  ],
+  "cost": "moderate",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": true,
+  "description": "Manually scale a one-to-two-instance Uniform Linux VMSS behind Standard Load Balancer, then enable bounded CPU autoscale. HTTP is intentionally public; no public management ports."
+}

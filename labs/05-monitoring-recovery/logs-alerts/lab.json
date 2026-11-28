@@ -1,0 +1,16 @@
+{
+  "id": "p09",
+  "title": "From a guest event to an actionable alert",
+  "domain": "05-monitoring-recovery",
+  "proposalId": "P09",
+  "curriculum": [
+    "Monitor and maintain Azure resources",
+    "Configure and interpret metrics and logs",
+    "Configure Azure Monitor alerts, action groups and alert processing rules"
+  ],
+  "cost": "moderate",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": true,
+  "description": "Send one real local0 Syslog event through AMA to a capped Log Analytics workspace, query Heartbeat, and manually enable a CPU alert with an initially empty action group."
+}

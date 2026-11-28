@@ -1,0 +1,15 @@
+{
+  "id": "n02",
+  "title": "Application Security Group membership",
+  "domain": "04-networking",
+  "proposalId": null,
+  "curriculum": [
+    "100"
+  ],
+  "cost": "moderate",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": true,
+  "description": "Three Ubuntu nginx VMs with a default-rule subnet NSG; learners create ASGs.",
+  "mode": "bicep"
+}

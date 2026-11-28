@@ -1,0 +1,16 @@
+{
+  "id": "p04",
+  "title": "The data disk is full",
+  "domain": "03-compute",
+  "proposalId": "P04",
+  "curriculum": [
+    "Deploy and manage Azure compute resources",
+    "Create and configure virtual machines",
+    "Manage Azure disks, snapshots and disk recovery"
+  ],
+  "cost": "low",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": false,
+  "description": "Safely identify an empty LUN 0 data disk, snapshot it, grow ext4, and recover the earlier checksum on a separate read-only disk. Snapshots are not vaulted Azure Backup."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "p10",
+  "title": "Containers disappear; shared files remain",
+  "domain": "03-compute",
+  "proposalId": "P10",
+  "curriculum": ["200 - Azure Files", "250 - Azure Container Instances"],
+  "cost": "low",
+  "requiresSsh": false,
+  "requiresRoleAssignment": false,
+  "paid": true,
+  "description": "Mount an LRS SMB file share in a root-running Linux ACI group and prove learner-created content survives deletion of only the group."
+}

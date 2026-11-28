@@ -1,0 +1,16 @@
+{
+  "id": "p08",
+  "title": "Safe App Service release and rollback",
+  "domain": "03-compute",
+  "proposalId": "P08",
+  "curriculum": [
+    "Deploy and manage Azure compute resources",
+    "Create and configure Azure App Service",
+    "Configure deployment slots and deployment slot swaps"
+  ],
+  "cost": "moderate",
+  "requiresSsh": false,
+  "requiresRoleAssignment": false,
+  "paid": true,
+  "description": "Release v2 through a staging slot on an explicitly paid Windows Standard S1 plan, keep a non-secret setting sticky, then roll back without changing the production hostname."
+}

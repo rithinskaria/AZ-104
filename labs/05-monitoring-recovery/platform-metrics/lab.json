@@ -1,0 +1,15 @@
+{
+  "id": "m02",
+  "title": "Monitor a low-cost VM and Free App Service",
+  "domain": "05-monitoring-recovery",
+  "proposalId": null,
+  "curriculum": [
+    "280"
+  ],
+  "cost": "low",
+  "requiresSsh": true,
+  "requiresRoleAssignment": false,
+  "paid": false,
+  "description": "Lowest-cost B1ls Ubuntu Minimal VM plus a Windows Free F1 App Service.",
+  "mode": "bicep"
+}
